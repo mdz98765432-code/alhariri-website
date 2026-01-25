@@ -29,15 +29,15 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Top Banner Bar */}
-      <div className={`fixed top-0 left-0 right-0 z-50 bg-[#1A1A1A] border-b border-white/10 transition-all duration-500 ${
-        isScrolled ? 'h-0 opacity-0 overflow-hidden' : 'h-20 opacity-100'
+      {/* Top Banner Bar - Full Width */}
+      <div className={`fixed top-0 left-0 right-0 w-full z-50 bg-black transition-all duration-500 ${
+        isScrolled ? 'h-0 opacity-0 overflow-hidden' : 'h-24 opacity-100'
       }`}>
-        <div className="h-full flex items-center justify-center">
+        <div className="w-full h-full flex items-center justify-center bg-gradient-to-r from-black via-[#1A1A1A] to-black">
           <img
             src="/logo-banner.png"
             alt="AL-HARIRI EST. STONE-MARBLE"
-            className="h-14 md:h-16 w-auto object-contain"
+            className="h-16 md:h-20 w-auto object-contain"
           />
         </div>
       </div>
@@ -47,7 +47,7 @@ const Navbar = () => {
         className={`fixed left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
             ? 'top-0 bg-[#0A0A0A]/95 backdrop-blur-md shadow-2xl py-3'
-            : 'top-20 bg-[#0A0A0A]/80 backdrop-blur-sm py-4'
+            : 'top-24 bg-[#0A0A0A]/80 backdrop-blur-sm py-4'
         }`}
       >
       <div className="container-custom">
