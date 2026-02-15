@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Award, Truck, BadgeCheck, Clock, ChevronLeft, Star, Users, Briefcase, MessageCircle } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle';
+import { getWhatsAppLink } from '../constants';
 
 const Home = () => {
   const features = [
@@ -78,6 +79,11 @@ const Home = () => {
 
   return (
     <div className="overflow-hidden">
+      {/* Logo Banner */}
+      <div className="w-full bg-black">
+        <img src="/logo-banner.png" alt="الحريري" className="w-full max-h-24 object-contain py-2" />
+      </div>
+
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center">
         {/* Background */}
@@ -98,13 +104,13 @@ const Home = () => {
         {/* Content */}
         <div className="container-custom relative z-10 text-center px-4 pt-24">
           <div className="max-w-4xl mx-auto">
-            <span className="inline-block px-6 py-2 bg-[#CC0000]/20 backdrop-blur-sm border border-[#CC0000]/30 rounded-full text-[#C9A962] text-sm font-medium mb-8 animate-fade-in">
-              منذ عام 2005
-            </span>
-
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 font-display leading-tight animate-fade-in-up">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 font-display leading-tight animate-fade-in-up">
               الحريري للمقاولات العامة والتجارة
             </h1>
+
+            <p className="text-lg md:text-xl text-[#D4AF37] font-medium mb-6 animate-fade-in-up delay-100 tracking-wide">
+              AL-HARIRI EST. STONE-MARBLE-CERAMIC
+            </p>
 
             <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in-up delay-200">
               خبرة أكثر من 20 عاماً في الأحجار والرخام والسيراميك
@@ -169,6 +175,7 @@ const Home = () => {
                 <img
                   src={category.image}
                   alt={category.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
@@ -234,6 +241,7 @@ const Home = () => {
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -298,6 +306,7 @@ const Home = () => {
                 <img
                   src="/images/التصميم5.jpg"
                   alt="أعمالنا"
+                  loading="lazy"
                   className="w-full h-[500px] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent" />
@@ -328,7 +337,7 @@ const Home = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://wa.me/966590809988?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%83%D9%85"
+              href={getWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white px-8 py-4 rounded-xl font-medium text-lg transition-all duration-300 hover:shadow-lg hover:shadow-[#25D366]/30"

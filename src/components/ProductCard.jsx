@@ -1,7 +1,8 @@
 import { Eye, MessageCircle } from 'lucide-react';
+import { getWhatsAppLink } from '../constants';
 
 const ProductCard = ({ image, title, description, onClick }) => {
-  const whatsappLink = `https://wa.me/966590809988?text=${encodeURIComponent(`السلام عليكم، أرغب في الاستفسار عن ${title}`)}`;
+  const whatsappLink = getWhatsAppLink(`السلام عليكم، أرغب في الاستفسار عن ${title}`);
 
   return (
     <div className="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover-lift">
@@ -10,6 +11,7 @@ const ProductCard = ({ image, title, description, onClick }) => {
         <img
           src={image}
           alt={title}
+          loading="lazy"
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
         {/* Overlay */}

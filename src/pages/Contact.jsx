@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, MessageCircle, Send, CheckCircle } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle';
+import { getWhatsAppLink, PHONE_NUMBER } from '../constants';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -18,7 +19,17 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simulate form submission
+
+    const whatsappMessage = [
+      `الاسم: ${formData.name}`,
+      `الجوال: ${formData.phone}`,
+      formData.email ? `البريد: ${formData.email}` : '',
+      `الموضوع: ${formData.subject}`,
+      `الرسالة: ${formData.message}`,
+    ].filter(Boolean).join('\n');
+
+    window.open(getWhatsAppLink(whatsappMessage), '_blank');
+
     setIsSubmitted(true);
     setTimeout(() => {
       setIsSubmitted(false);
@@ -124,7 +135,7 @@ const Contact = () => {
               <SectionTitle
                 subtitle="أرسل رسالة"
                 title="نموذج التواصل"
-                description="املأ النموذج وسنتواصل معك في أقرب وقت"
+                description="املأ النموذج وسيتم إرسال رسالتك مباشرة عبر واتساب"
                 center={false}
               />
 
@@ -225,7 +236,7 @@ const Contact = () => {
                     className="w-full btn-primary flex items-center justify-center gap-2 text-lg"
                   >
                     <Send size={20} />
-                    إرسال الرسالة
+                    إرسال عبر واتساب
                   </button>
                 </form>
               )}
@@ -259,7 +270,7 @@ const Contact = () => {
                       للرد السريع والمباشر، تواصل معنا عبر واتساب
                     </p>
                     <a
-                      href="https://wa.me/966590809988?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%83%D9%85"
+                      href={getWhatsAppLink()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 bg-white text-[#25D366] px-6 py-3 rounded-xl font-medium transition-all duration-300 hover:shadow-lg"

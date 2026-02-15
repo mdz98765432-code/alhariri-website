@@ -1,5 +1,13 @@
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Twitter, Linkedin, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Facebook, Instagram, MessageCircle } from 'lucide-react';
+import { getWhatsAppLink } from '../constants';
+
+// TikTok Icon Component
+const TikTokIcon = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+  </svg>
+);
 
 const Footer = () => {
   const quickLinks = [
@@ -13,10 +21,10 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook' },
-    { icon: Instagram, href: '#', label: 'Instagram' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
+    { icon: Facebook, href: 'https://www.facebook.com/alhariristone/', label: 'Facebook' },
+    { icon: Instagram, href: 'https://www.instagram.com/alhariri_est', label: 'Instagram' },
+    { icon: TikTokIcon, href: 'https://www.tiktok.com/@alhariristone', label: 'TikTok' },
+    { icon: MessageCircle, href: 'https://wa.me/966590809988', label: 'WhatsApp' },
   ];
 
   return (
@@ -44,6 +52,8 @@ const Footer = () => {
                 <a
                   key={index}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
                   className="w-10 h-10 rounded-lg bg-white/5 hover:bg-[#CC0000] flex items-center justify-center transition-all duration-300 hover:-translate-y-1"
                 >
@@ -132,7 +142,7 @@ const Footer = () => {
               </li>
             </ul>
             <a
-              href="https://wa.me/966590809988?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%83%D9%85"
+              href={getWhatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white px-6 py-3 rounded-xl font-medium transition-all duration-300 hover:shadow-lg hover:shadow-[#25D366]/30"
@@ -149,7 +159,7 @@ const Footer = () => {
         <div className="container-custom py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-gray-500 text-sm text-center md:text-right">
-              © {new Date().getFullYear()} مؤسسة الحريري للأحجار والرخام. جميع الحقوق محفوظة
+              &copy; {new Date().getFullYear()} مؤسسة الحريري للأحجار والرخام. جميع الحقوق محفوظة
             </p>
             <p className="text-gray-600 text-sm" dir="ltr">
               AL-HARIRI EST. STONE-MARBLE

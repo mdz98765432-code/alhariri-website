@@ -1,13 +1,11 @@
-import { useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import SectionTitle from '../components/SectionTitle';
 import ProductCard from '../components/ProductCard';
 import Lightbox from '../components/Lightbox';
+import useLightbox from '../hooks/useLightbox';
+import { getWhatsAppLink } from '../constants';
 
 const Marble = () => {
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
-
   const products = [
     {
       id: 1,
@@ -59,28 +57,7 @@ const Marble = () => {
     },
   ];
 
-  const openLightbox = (index) => {
-    setCurrentIndex(index);
-    setLightboxOpen(true);
-  };
-
-  const closeLightbox = () => {
-    setLightboxOpen(false);
-  };
-
-  const goToPrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? products.length - 1 : prev - 1));
-  };
-
-  const goToNext = () => {
-    setCurrentIndex((prev) => (prev === products.length - 1 ? 0 : prev + 1));
-  };
-
-  const lightboxImages = products.map((p) => ({
-    src: p.image,
-    alt: p.title,
-    title: p.title,
-  }));
+  const { lightboxOpen, currentIndex, lightboxImages, openLightbox, closeLightbox, goToPrev, goToNext } = useLightbox(products);
 
   return (
     <div className="pt-24">
@@ -165,6 +142,7 @@ const Marble = () => {
               <img
                 src="/images/07_(2).jpg"
                 alt="رخام فاخر"
+                loading="lazy"
                 className="w-full h-[400px] object-cover rounded-3xl shadow-2xl"
               />
               <div className="absolute -bottom-6 -right-6 bg-[#CC0000] text-white p-6 rounded-2xl shadow-xl">
@@ -186,7 +164,7 @@ const Marble = () => {
             تواصل معنا الآن للحصول على أفضل العروض والأسعار على جميع أنواع الرخام
           </p>
           <a
-            href="https://wa.me/966590809988?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B1%D8%AE%D8%A7%D9%85"
+            href={getWhatsAppLink('السلام عليكم، أرغب في الاستفسار عن الرخام')}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#20BD5A] text-white px-10 py-4 rounded-xl font-medium text-lg transition-all duration-300 hover:shadow-lg hover:shadow-[#25D366]/30"

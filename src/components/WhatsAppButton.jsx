@@ -1,11 +1,10 @@
 import { MessageCircle } from 'lucide-react';
+import { getWhatsAppLink } from '../constants';
 
 const WhatsAppButton = () => {
-  const whatsappLink = "https://wa.me/966590809988?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%D9%83%D9%85";
-
   return (
     <a
-      href={whatsappLink}
+      href={getWhatsAppLink()}
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 left-6 z-50 group"
